@@ -21,9 +21,9 @@ ASSETS, HERE = ROOT / "assets", Path(__file__).parent
 WIDTH, RAIL = 840, 14
 
 # bg: page, paper: cards, ink: text on paper, accent: green tabs and lines, mute: quiet text on the page,
-# line: thin outlines that keep the green readable on the red page, wall/shade/roof: the city
+# line: thin outlines that keep the green readable on the red page, wall/shade/roof/empty: the city (empty = a day without commits)
 P = dict(bg="#8C1515", paper="#F4F4F4", ink="#2E2D29", accent="#175E54", mute="#DAD7CB", line="#F4F4F4",
-         wall="#175E54", shade="#014240", roof="#F4F4F4")
+         wall="#175E54", shade="#014240", roof="#F4F4F4", empty="#5E0C0C")
 FONTS = {"stencil": "SairaStencilOne-Regular.ttf", "mono": "CourierPrime-Bold.ttf"}
 
 
@@ -201,8 +201,8 @@ def city(days):
         for k in range(int((h - 8) // 12)):  # windows
             towers += rect(round(cx - a * 0.6, 1), round(cy + b * 0.4 - 12 - k * 12, 1), 3, 4, P["roof"], ' opacity=".75"')
     total = sum(days.values())
-    body = label(16, "BUILD LOG", f"Last {weeks} weeks · {total:,} commits in four project repos")
-    page("city", height, body + f'<path d="{lots}" fill="none" stroke="{P["mute"]}" stroke-opacity=".3"/>' + towers)
+    body = label(16, "BUILD LOG", f"Last {weeks} weeks · {total:,} commits in four project repos · flat lot = no commits")
+    page("city", height, body + f'<path d="{lots}" fill="{P["empty"]}" stroke="{P["mute"]}" stroke-opacity=".9" stroke-width="1.2"/>' + towers)
     return f"Build log: {total:,} commits over the last {weeks} weeks, drawn as a city"
 
 
