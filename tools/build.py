@@ -20,10 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS, HERE = ROOT / "assets", Path(__file__).parent
 WIDTH, RAIL = 840, 14
 
-# bg: page, paper: cards, ink: text on paper, accent: red tabs and lines, mute: quiet text on the page,
-# line: thin outlines that keep the red readable on the green page, wall/shade/roof: the city
-P = dict(bg="#014240", paper="#F4F4F4", ink="#2E2D29", accent="#8C1515", mute="#DAD7CB", line="#F4F4F4",
-         wall="#2D716F", shade="#175E54", roof="#F4F4F4")
+# bg: page, paper: cards, ink: text on paper, accent: green tabs and lines, mute: quiet text on the page,
+# line: thin outlines that keep the green readable on the red page, wall/shade/roof: the city
+P = dict(bg="#8C1515", paper="#F4F4F4", ink="#2E2D29", accent="#175E54", mute="#DAD7CB", line="#F4F4F4",
+         wall="#175E54", shade="#014240", roof="#F4F4F4")
 FONTS = {"stencil": "SairaStencilOne-Regular.ttf", "mono": "CourierPrime-Bold.ttf"}
 
 
