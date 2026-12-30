@@ -6,9 +6,7 @@ HEADLINE = "ENGINEERING BRIEF"
 
 LINKS = [  # file, label, url
     ("link-linkedin", "LINKEDIN", "https://www.linkedin.com/in/aliakdenizz"),
-    ("link-riddle", "RIDDLE", "https://riddle-ai-second.vercel.app"),
-    ("link-habitat", "HABITAT", "https://habitat-rho-six.vercel.app"),
-    ("link-finance", "FINANCE APP", "https://bbf302e-personal-finance.vercel.app"),
+    ("link-portfolio", "PORTFOLIO", "https://aliakdeniz.dev"),
 ]
 
 TITLE_LINE = "AI ENGINEER | COMPUTER & INDUSTRIAL ENGINEERING STUDENT"
@@ -19,43 +17,33 @@ SCHOOL_CARDS = [("2", "Engineering degrees"), ("2027", "Expected graduation"), (
 SCHOOL_LINE = "EXPERIENCE AT COMPUVI, ASELSAN AND TUSAŞ"
 SCHOOL_SUB = "AI engineering, embedded software and aerospace."
 
-# Counted on 2026-12-16 in the four project repos. The commit total comes from commits.json.
-RECORD_TITLE = ("TWO PROJECTS, FOUR APPS", "Counted from the project repos")
-RECORD = [("4", "Apps", "built"), (None, "Commits", ""), ("2,345", "Automated", "tests"),
-          ("48", "AI eval", "cases"), ("11", "Weeks of", "real use")]
+# Rank insignia: one chevron per year. The years add up two GitHub accounts (this one since 2025).
+YEARS = 4
+RECORD_TITLE = (f"{YEARS} YEARS ON GITHUB", "Since 2022 · one chevron per year")
 
 PROJECTS = [  # section title, subtitle, cards (title, description, footer, url)
-    ("LIFE PLANNING SYSTEM", "Plan the week · log what happened · plan the next one better", [
-        ("EXCEL AGENT", "Plans each week with Claude Code skills and a separate review agent, then compares the plan with what happened.",
-         "Python / Claude Code", ""),
-        ("HABITAT", "Habit tracker that receives the weekly plan and records what really happened each day.",
+    ("PROJECTS", "Three connected planning apps and a finance app", [
+        ("PLANNER", "Creates and checks weekly plans, compares them with what happened and uses the result to plan the next week.",
+         "Python / Claude Code / Codex", "https://aliakdeniz.dev/projects/planner"),
+        ("HABITAT", "Life tracker that records what actually happened each day and feeds it back into weekly planning.",
          "Next.js / PostgreSQL / live", "https://habitat-rho-six.vercel.app"),
-        ("RIDDLE", "AI knowledge app for chat, documents and notes. Reads the daily log from Habitat.",
-         "Next.js / Claude API / live", "https://riddle-ai-second.vercel.app"),
-        ("THE LOOP", "Excel Agent sends the plan to Habitat and pulls the results back to forecast the next week.",
-         "11 weeks / 77 days logged", ""),
-    ]),
-    ("PERSONAL FINANCE APP", "Budgets, spending and an AI assistant", [
-        ("AI ASSISTANT", "Opens pages, answers spending questions, and adds, edits or deletes transactions once the user confirms.",
-         "LangChain / React / live", "https://bbf302e-personal-finance.vercel.app"),
-        ("EVALS", "48 test cases covering navigation, questions, transaction changes and out-of-scope requests.",
-         "Flask / PostgreSQL / Pytest", "https://bbf302e-personal-finance.vercel.app"),
+        ("RIDDLE", "Knowledge and learning workspace for reading documents, research, notes and studying with AI.",
+         "Next.js / Claude Agent SDK / live", "https://riddle-ai-second.vercel.app"),
+        ("PERSONAL FINANCE", "Tracks spending and monthly plans. Its AI assistant answers questions and edits transactions after you confirm.",
+         "Flask / LangChain / live", "https://bbf302e-personal-finance.vercel.app"),
     ]),
 ]
 
-STACK = [
-    ("LANGUAGES", "Python, TypeScript, JavaScript, SQL"),
-    ("AI", "Claude API, OpenAI API, LangChain, AI agents, tool use, RAG, LLM evals, LLM-as-judge, Claude Code skills"),
-    ("BACKEND", "Flask, Next.js, Pydantic, Drizzle ORM"),
-    ("FRONTEND", "React, Next.js, Tailwind CSS"),
-    ("DATA", "PostgreSQL, Neon"),
-    ("TESTING", "Pytest, Vitest, Playwright, Braintrust"),
-    ("INFRA", "Docker, GitHub Actions, Vercel"),
+STACK = [  # short version of the featured skills on aliakdeniz.dev (new-portfolio home-content.ts)
+    ("AGENTS", "Agent harnesses, LangGraph, LangChain, MCP, A2A, durable execution, HITL, context engineering"),
+    ("LLM", "RAG, hybrid search, LoRA/QLoRA, SFT, inference optimization, DSPy, vLLM"),
+    ("EVALS", "LLM-as-a-judge, RAGAS, LangSmith, OpenTelemetry, Braintrust"),
+    ("SOFTWARE", "Python, TypeScript, FastAPI, PostgreSQL/pgvector, Next.js, React, Docker, Playwright"),
 ]
 
 HIGHLIGHTS = [
     "Ranked 1,903rd of about 3 million in Türkiye's university entrance exam",
-    "Double major in Computer Engineering and Industrial Engineering",
-    "English (full professional proficiency), German (B2), French (B2)",
+    "On track to be ITU's first to finish Computer Engineering in 3 years",
+    "English (full professional proficiency), German (B1), French (B1)",
 ]
 MOTTO, SIGN_OFF = "Plan. Build. Measure. Repeat.", "END OF BRIEF"

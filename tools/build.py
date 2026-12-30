@@ -136,10 +136,10 @@ def header():
 
 
 def links():
-    cell = WIDTH // len(C.LINKS)
+    cell, bw = WIDTH // len(C.LINKS), 168
+    gap = (WIDTH - len(C.LINKS) * bw) / (len(C.LINKS) + 1)  # equal space before, between and after the buttons
     for i, (name, text, _) in enumerate(C.LINKS):
-        bw = 168
-        x = 40 + i * (WIDTH - 80 - bw) / (len(C.LINKS) - 1) - i * cell
+        x = gap + i * (bw + gap) - i * cell
         page(name, 80, rect(x, 18, bw, 42, P["paper"], ' rx="4"') + rect(x, 18, 7, 42, P["accent"], ' rx="2"')
              + t(x + bw / 2 + 3, 45, text, 17, anchor="middle", spacing=1, max_width=bw - 30), w=cell, offset=i * cell)
 
@@ -158,20 +158,17 @@ def school():
     page("school", 260, body + t(40, 214, C.SCHOOL_LINE, 19, P["paper"], max_width=760) + t(40, 240, C.SCHOOL_SUB, 16, P["mute"], "mono"))
 
 
-def record(total):
-    body = label(16, "BUILD RECORD")
-    for i in range(4):  # one slanted mark per app
-        body += f'<path d="M{44 + i * 24} 126l20-42h12l-20 42z" fill="{P["accent"]}" stroke="{P["line"]}" stroke-width="1.5"/>'
-    body += t(164, 104, C.RECORD_TITLE[0], 21, P["paper"], spacing=1) + t(164, 126, C.RECORD_TITLE[1], 15, P["mute"], "mono")
-    step = 760 / len(C.RECORD)
-    for i, (value, one, two) in enumerate(C.RECORD):
-        x, mid = 40 + i * step, 40 + (i + 0.5) * step
-        # engineering dimension line above each figure
-        body += (f'<path d="M{x + 12:g} 158v16M{x + step - 12:g} 158v16M{x + 12:g} 166H{x + step - 12:g}" stroke="{P["mute"]}" stroke-width="2"/>'
-                 f'<path d="M{x + 12:g} 166l10-5v10zM{x + step - 12:g} 166l-10-5v10z" fill="{P["mute"]}"/>')
-        body += t(mid, 210, value or f"{total:,}", 32, P["paper"], anchor="middle")
-        body += t(mid, 232, one, 14, P["mute"], "mono", "middle") + (t(mid, 248, two, 14, P["mute"], "mono", "middle") if two else "")
-    page("record", 270, body)
+def record():
+    """Rank insignia: stacked chevrons, one per year, next to the years line."""
+    body, cx, w, h, th, gap = label(16, "BUILD RECORD"), 92, 96, 30, 12, 18
+    for i in range(C.YEARS):
+        a = 84 + i * gap  # apex of this chevron
+        body += (f'<path d="M{cx - w / 2:g} {a + h}L{cx} {a}L{cx + w / 2:g} {a + h}V{a + h + th}L{cx} {a + th}L{cx - w / 2:g} {a + h + th}z" '
+                 f'fill="{P["accent"]}" stroke="{P["line"]}" stroke-width="2" stroke-linejoin="round"/>')
+    bottom = 84 + (C.YEARS - 1) * gap + h + th
+    mid = (84 + bottom) / 2
+    body += t(176, mid + 2, C.RECORD_TITLE[0], 30, P["paper"], spacing=1) + t(176, mid + 28, C.RECORD_TITLE[1], 15, P["mute"], "mono")
+    page("record", bottom + 30, body)
 
 
 def city(days):
@@ -201,7 +198,7 @@ def city(days):
         for k in range(int((h - 8) // 12)):  # windows
             towers += rect(round(cx - a * 0.6, 1), round(cy + b * 0.4 - 12 - k * 12, 1), 3, 4, P["roof"], ' opacity=".75"')
     total = sum(days.values())
-    body = label(16, "BUILD LOG", f"Last {weeks} weeks · {total:,} commits in four project repos · flat lot = no commits")
+    body = label(16, "BUILD LOG")
     page("city", height, body + f'<path d="{lots}" fill="{P["empty"]}" stroke="{P["mute"]}" stroke-opacity=".9" stroke-width="1.2"/>' + towers)
     return f"Build log: {total:,} commits over the last {weeks} weeks, drawn as a city"
 
@@ -256,7 +253,7 @@ def readme(city_text, total):
              "".join(img(n, text, share, url) for n, text, url in C.LINKS),
              img("situation", f"{C.TITLE_LINE}. {C.BIO}"),
              img("school", f"{C.SCHOOL[0]}. {C.SCHOOL[1]}. {C.SCHOOL_LINE}"),
-             img("record", "Build record: " + ", ".join(f"{v or f'{total:,}'} {a} {b}".strip() for v, a, b in C.RECORD)),
+             img("record", f"Build record: {C.RECORD_TITLE[0].capitalize()}. {C.RECORD_TITLE[1]}"),
              img("city", city_text)]
     for s, (title, sub, cards) in enumerate(C.PROJECTS, 1):
         lines.append(img(f"project-{s}", f"{title}. {sub}"))
@@ -273,7 +270,7 @@ def main():
         old.unlink()
     days = json.loads((HERE / "commits.json").read_text(encoding="utf-8"))
     total = sum(days.values())
-    header(), links(), situation(), school(), record(total)
+    header(), links(), situation(), school(), record()
     city_text = city(days)
     projects(), stack(), highlights(), footer()
     readme(city_text, total)
